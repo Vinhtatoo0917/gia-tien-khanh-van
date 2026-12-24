@@ -11,8 +11,14 @@ services:
         value: production
       - key: APP_DEBUG
         value: "false"
+      - key: APP_URL
+        value: https://gia-tien-khanh-van.onrender.com
       - key: APP_LOCALE
         value: vi
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: CACHE_STORE
+        value: file
       - key: APP_KEY
         generateValue: true
       - key: SESSION_DRIVER

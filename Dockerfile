@@ -20,8 +20,10 @@ COPY . /app
 
 RUN composer install --no-dev --optimize-autoloader --no-interaction \
     && mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views bootstrap/cache public/uploads \
-    && chmod -R 775 storage bootstrap/cache public/uploads
+    && chmod -R 775 storage bootstrap/cache public/uploads \
+    && sed -i 's/\r$//' /app/start.sh \
+    && chmod +x /app/start.sh
 
 EXPOSE 8080
 
-CMD sh -c "php artisan config:cache && php artisan route:cache && php artisan view:cache && php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=\${PORT:-8080}"
+CMD ["sh", "/app/start.sh"]
