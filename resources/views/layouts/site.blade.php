@@ -31,7 +31,7 @@
   <meta name="twitter:image" content="{{ $ogImg }}" />
   <script type="application/ld+json">
   {!! json_encode([
-      '@context'    => 'https://schema.org',
+      '@' . 'context' => 'https://schema.org',
       '@type'       => 'LocalBusiness',
       'name'        => 'Trang Trí Gia Tiên Khánh Vân Phú Yên',
       'alternateName' => 'Khánh Vân Wedding Decor',

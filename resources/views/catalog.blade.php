@@ -6,7 +6,7 @@
 @push('head_meta')
   <script type="application/ld+json">
   {!! json_encode([
-      '@context'    => 'https://schema.org',
+      '@' . 'context' => 'https://schema.org',
       '@type'       => 'CollectionPage',
       'name'        => 'Mẫu Gia Tiên Hiện Có — Khánh Vân Wedding Decor Phú Yên',
       'description' => 'Bộ sưu tập mẫu trang trí gia tiên cưới hỏi đẹp kèm báo giá minh bạch tại Phú Yên.',
