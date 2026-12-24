@@ -7,6 +7,16 @@
 @push('head_meta')
   @php
     $pImg = url($product->images->first()->url ?? '/assets/hero-gia-tien.jpg');
+    $numericPrice = (int) preg_replace('/\D+/', '', (string) ($product->price_text ?? ''));
+    $offerData = [
+        '@type'         => 'Offer',
+        'priceCurrency' => 'VND',
+        'availability'  => 'https://schema.org/InStock',
+        'url'           => url()->current(),
+    ];
+    if ($numericPrice > 0) {
+        $offerData['price'] = $numericPrice;
+    }
   @endphp
   <script type="application/ld+json">
   {!! json_encode([
@@ -18,32 +28,9 @@
       'image'       => $product->images->pluck('url')->map(fn($u) => url($u))->values()->all(),
       'brand'       => ['@type' => 'Brand', 'name' => 'Khánh Vân Wedding Decor'],
       'category'    => 'Trang trí gia tiên đám cưới',
-      'offers'      => [
-          '@type'         => 'Offer',
-          'priceCurrency' => 'VND',
-          'availability'  => 'https://schema.org/InStock',
-          'url'           => url()->current(),
-      ],
+      'offers'      => $offerData,
   ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
-  document.getElementById('kvShareBtn')?.addEventListener('click', async () => {
-  const shareData = {
-    title: @json($product->code . ' · ' . $product->title . ' — Khánh Vân Wedding Decor'),
-    text: @json('Xem thử mẫu gia tiên ' . $product->code . ' (' . ($product->tone ?? '') . ') của Khánh Vân Phú Yên nè:'),
-    url: window.location.href,
-  };
-  if (navigator.share) {
-    try { await navigator.share(shareData); return; } catch {}
-  }
-  navigator.clipboard?.writeText(window.location.href).catch(() => {});
-  const toast = document.getElementById('toast');
-  const toastMsg = document.getElementById('toastMsg');
-  if (toast && toastMsg) {
-    toastMsg.textContent = 'Đã sao chép link mẫu ' + @json($product->code) + ' để gửi Zalo / Messenger cho gia đình!';
-    toast.hidden = false;
-    setTimeout(() => { toast.hidden = true; }, 3200);
-  }
-});
-</script>
+  </script>
   <script type="application/ld+json">
   {!! json_encode([
       '@context'        => 'https://schema.org',

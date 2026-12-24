@@ -4,6 +4,49 @@
   <link rel="preload" as="image" href="{{ $heroMedia->first()->url ?? '/assets/hero-gia-tien.webp' }}" fetchpriority="high" />
 @endpush
 
+@push('head_meta')
+  <script type="application/ld+json">
+  {!! json_encode([
+      '@context'   => 'https://schema.org',
+      '@type'      => 'FAQPage',
+      'mainEntity' => [
+          [
+              '@type'          => 'Question',
+              'name'           => 'Giá trang trí gia tiên tại Khánh Vân Phú Yên khoảng bao nhiêu?',
+              'acceptedAnswer' => [
+                  '@type' => 'Answer',
+                  'text'  => 'Các mẫu gia tiên có sẵn tại Khánh Vân Wedding Decor có giá tham khảo từ 5.500.000đ đến 9.800.000đ tùy tone màu, chất liệu hoa lụa/hoa tươi và diện tích nhà.',
+              ],
+          ],
+          [
+              '@type'          => 'Question',
+              'name'           => 'Khánh Vân có nhận phối màu gia tiên theo áo dài cô dâu không?',
+              'acceptedAnswer' => [
+                  '@type' => 'Answer',
+                  'text'  => 'Có. Khánh Vân hỗ trợ tư vấn và phối màu phông lụa, hoa bàn thờ gia tiên, bàn hai họ đồng bộ theo đúng màu áo dài cô dâu và không gian nhà.',
+              ],
+          ],
+          [
+              '@type'          => 'Question',
+              'name'           => 'Khánh Vân phục vụ trang trí gia tiên ở những khu vực nào tại Phú Yên?',
+              'acceptedAnswer' => [
+                  '@type' => 'Answer',
+                  'text'  => 'Khánh Vân phục vụ trọn gói tại Tây Hòa, TP. Tuy Hòa, TX. Đông Hòa, Phú Hòa, Tuy An và toàn tỉnh Phú Yên, có hỗ trợ khảo sát mặt bằng tận nơi.',
+              ],
+          ],
+          [
+              '@type'          => 'Question',
+              'name'           => 'Nên đặt lịch trang trí gia tiên trước ngày cưới bao lâu?',
+              'acceptedAnswer' => [
+                  '@type' => 'Answer',
+                  'text'  => 'Dâu rể nên đặt lịch trước từ 2 đến 4 tuần (hoặc sớm hơn vào mùa cưới) qua Hotline/Zalo 083 324 6652 để giữ ngày đẹp và chọn được mẫu ưng ý.',
+              ],
+          ],
+      ],
+  ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+  </script>
+@endpush
+
 @section('intro')
   <div class="kv-intro" id="kvIntro" role="presentation">
     <div class="kv-curtain kv-curtain-left" aria-hidden="true"></div>
@@ -218,6 +261,33 @@
           <label class="field"><span>Ghi chú thêm</span><textarea name="notes" rows="3" placeholder="Tone màu yêu thích, mẫu muốn đặt..."></textarea></label>
           <button type="submit" class="btn-rose btn-wide">{{ $settings['book_btn_text'] ?? 'Gửi & Nhắn tin Messenger ngay' }}</button>
         </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section" id="hoi-dap" style="padding:56px 0 68px">
+    <div class="container">
+      <div style="text-align:center;max-width:680px;margin:0 auto 28px">
+        <span class="section-tag">Giải đáp nhanh</span>
+        <h2 class="section-heading">Câu hỏi <em>thường gặp</em></h2>
+      </div>
+      <div class="faq-list" style="max-width:820px;margin:0 auto;display:grid;gap:12px">
+        <details class="faq-item" style="background:#fff;border:1px solid rgba(203,79,121,.16);border-radius:16px;padding:16px 20px">
+          <summary style="cursor:pointer;font-weight:600;color:#4a1d2f;font-size:.98rem">Giá trang trí gia tiên tại Khánh Vân Phú Yên khoảng bao nhiêu?</summary>
+          <p style="margin:10px 0 0;color:#6c5360;font-size:.92rem;line-height:1.65">Các mẫu gia tiên có sẵn tại Khánh Vân có giá tham khảo minh bạch từ <strong>5.500.000đ – 9.800.000đ</strong> tùy mẫu, chất liệu hoa và diện tích mặt bằng thực tế.</p>
+        </details>
+        <details class="faq-item" style="background:#fff;border:1px solid rgba(203,79,121,.16);border-radius:16px;padding:16px 20px">
+          <summary style="cursor:pointer;font-weight:600;color:#4a1d2f;font-size:.98rem">Khánh Vân có nhận phối màu gia tiên theo áo dài cô dâu không?</summary>
+          <p style="margin:10px 0 0;color:#6c5360;font-size:.92rem;line-height:1.65">Có. Đội ngũ sẽ tư vấn phối phông lụa, hoa bàn gia tiên và nơ ghế đồng bộ theo màu áo dài cô dâu &amp; chú rể.</p>
+        </details>
+        <details class="faq-item" style="background:#fff;border:1px solid rgba(203,79,121,.16);border-radius:16px;padding:16px 20px">
+          <summary style="cursor:pointer;font-weight:600;color:#4a1d2f;font-size:.98rem">Khánh Vân phục vụ ở những khu vực nào tại Phú Yên?</summary>
+          <p style="margin:10px 0 0;color:#6c5360;font-size:.92rem;line-height:1.65">Chúng mình phục vụ trọn gói tại Tây Hòa, TP. Tuy Hòa, TX. Đông Hòa, Phú Hòa, Tuy An và toàn tỉnh Phú Yên, hỗ trợ khảo sát tận nơi.</p>
+        </details>
+        <details class="faq-item" style="background:#fff;border:1px solid rgba(203,79,121,.16);border-radius:16px;padding:16px 20px">
+          <summary style="cursor:pointer;font-weight:600;color:#4a1d2f;font-size:.98rem">Nên đặt lịch trang trí gia tiên trước ngày cưới bao lâu?</summary>
+          <p style="margin:10px 0 0;color:#6c5360;font-size:.92rem;line-height:1.65">Dâu rể nên đặt trước từ 2–4 tuần qua Hotline/Zalo <strong>{{ $phone }}</strong> để giữ ngày đẹp và chốt mẫu ưng ý nhất.</p>
+        </details>
       </div>
     </div>
   </section>
