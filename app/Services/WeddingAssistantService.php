@@ -196,13 +196,33 @@ class WeddingAssistantService
             $res = Http::timeout(12)->post(
                 "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent?key={$apiKey}",
                 [
+                    'systemInstruction' => [
+                        'parts' => [['text' => $systemPrompt]],
+                    ],
                     'contents' => [
-                        ['role' => 'user', 'parts' => [['text' => $systemPrompt . "\n\nKhách hỏi: " . $userMsg]]],
+                        ['role' => 'user', 'parts' => [['text' => $userMsg]]],
+                    ],
+                    'generationConfig' => [
+                        'temperature'      => 0.65,
+                        'maxOutputTokens'  => 450,
                     ],
                 ]
             );
             if ($res->successful()) {
-                return trim((string) data_get($res->json(), 'candidates.0.content.parts.0.text'));
+                $parts = data_get($res->json(), 'candidates.0.content.parts', []);
+                $chunks = [];
+                foreach ((array) $parts as $part) {
+                    if (! empty($part['thought'])) {
+                        continue;
+                    }
+                    if (! empty($part['text'])) {
+                        $chunks[] = (string) $part['text'];
+                    }
+                }
+                $text = trim(implode("\n", $chunks));
+                if (mb_strlen($text) >= 20) {
+                    return $text;
+                }
             }
         } catch (\Throwable) {
             // Tự động quay về bộ trả lời nội bộ nếu Gemini lỗi
