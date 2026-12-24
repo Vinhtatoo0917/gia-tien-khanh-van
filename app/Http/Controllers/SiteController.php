@@ -141,15 +141,25 @@ class SiteController extends Controller
      */
     public function sitemap()
     {
-        $products = Product::where('is_active', true)->orderBy('sort_order')->get(['code', 'updated_at']);
+        $products = Product::with(['images' => fn ($q) => $q->orderByDesc('is_primary')->orderBy('sort_order')])
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->get(['id', 'code', 'title', 'updated_at']);
+
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
-        $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+        $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' . "\n";
         $xml .= '  <url><loc>' . e(url('/')) . '</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>' . "\n";
         $xml .= '  <url><loc>' . e(url('/mau-gia-tien')) . '</loc><changefreq>daily</changefreq><priority>0.9</priority></url>' . "\n";
         foreach ($products as $p) {
             $loc = e(route('product.show', $p->code));
             $mod = optional($p->updated_at)->toDateString() ?? date('Y-m-d');
-            $xml .= "  <url><loc>{$loc}</loc><lastmod>{$mod}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>\n";
+            $xml .= "  <url>\n    <loc>{$loc}</loc>\n    <lastmod>{$mod}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n";
+            foreach ($p->images->take(4) as $img) {
+                $imgUrl = e(str_starts_with($img->url, 'http') ? $img->url : url($img->url));
+                $imgTitle = e($p->code . ' - ' . $p->title . ' | Gia Tiên Khánh Vân Phú Yên');
+                $xml .= "    <image:image><image:loc>{$imgUrl}</image:loc><image:title>{$imgTitle}</image:title></image:image>\n";
+            }
+            $xml .= "  </url>\n";
         }
         $xml .= '</urlset>';
 
@@ -161,7 +171,7 @@ class SiteController extends Controller
      */
     public function robots()
     {
-        $txt = "User-agent: *\nAllow: /\n\nSitemap: " . url('/sitemap.xml') . "\n";
+        $txt = "User-agent: *\nAllow: /\nDisallow: /quan-tri-noi-bo-kv\nDisallow: /api/\n\nSitemap: " . url('/sitemap.xml') . "\n";
         return response($txt, 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
     }
 }

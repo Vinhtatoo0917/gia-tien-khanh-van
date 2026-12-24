@@ -24,6 +24,7 @@
   <meta property="og:description" content="{{ $ogDesc }}" />
   <meta property="og:url" content="{{ url()->current() }}" />
   <meta property="og:image" content="{{ $ogImg }}" />
+  <meta property="og:image:alt" content="{{ $ogTitle }}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{{ $ogTitle }}" />
   <meta name="twitter:description" content="{{ $ogDesc }}" />
@@ -48,7 +49,21 @@
           'addressRegion'   => 'Phú Yên',
           'addressCountry'  => 'VN',
       ],
+      'geo'         => [
+          '@type'     => 'GeoCoordinates',
+          'latitude'  => 12.9765,
+          'longitude' => 109.2575,
+      ],
       'areaServed'  => ['Tây Hòa', 'Tuy Hòa', 'Đông Hòa', 'Phú Hòa', 'Tuy An', 'Phú Yên'],
+      'hasOfferCatalog' => [
+          '@type' => 'OfferCatalog',
+          'name'  => 'Dịch vụ trang trí gia tiên & mâm quả cưới hỏi Phú Yên',
+          'itemListElement' => [
+              ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Trang trí gia tiên trọn gói Phú Yên']],
+              ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Mâm quả cưới hỏi rồng phụng Phú Yên']],
+              ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Bàn ghế hai họ & phông lụa cưới hỏi Tây Hòa']],
+          ],
+      ],
       'sameAs'      => array_values(array_filter([
           $settings['facebook_url'] ?? 'https://www.facebook.com/profile.php?id=100036867772629',
           $settings['messenger_url'] ?? 'https://m.me/100036867772629',
@@ -81,8 +96,10 @@
       .product-card { transition:transform .28s ease, box-shadow .28s ease; }
       .product-card:hover { transform:translateY(-4px); box-shadow:0 22px 46px rgba(156,48,87,.12); }
     }
-    /* Đảm bảo chữ dễ đọc & tương tác chuẩn trên màn hình cảm ứng */
+    /* Đảm bảo chữ dễ đọc & vùng chạm >= 44px chuẩn Accessibility trên điện thoại */
     a, button { -webkit-tap-highlight-color:rgba(203,79,121,.12); }
+    .nav-pills .nav-pill, .chip-filter, .catalog-chip, .detail-thumb { min-height:40px; }
+    .quick-dock a, .quick-dock button, #backTopBtn { min-width:44px; min-height:44px; }
     /* Hiệu ứng chạm / click gợn hồng & hoa nhỏ bung nhẹ (hoạt động mượt kể cả bật tiết kiệm pin) */
     .kv-click-ring { position:fixed; width:18px; height:18px; margin:-9px 0 0 -9px; border-radius:50%; border:2px solid rgba(203,79,121,.78); pointer-events:none; z-index:99999; opacity:.95; transform:scale(.55); transition:transform .52s cubic-bezier(.22,.61,.36,1), opacity .52s ease-out; }
     .kv-click-petal { position:fixed; width:9px; height:13px; margin:-6.5px 0 0 -4.5px; border-radius:70% 0 70% 0; background:linear-gradient(135deg,#fff,#f283aa); box-shadow:0 1px 4px rgba(156,48,87,.24); pointer-events:none; z-index:99999; opacity:1; transition:transform .58s cubic-bezier(.22,.61,.36,1), opacity .58s ease-out; }

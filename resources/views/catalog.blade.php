@@ -1,6 +1,29 @@
 @extends('layouts.site')
 
 @section('title', 'Mẫu Gia Tiên Hiện Có Phú Yên — Gia Tiên Khánh Vân Tây Hòa')
+@section('description', 'Xem ngay các mẫu trang trí gia tiên cưới hỏi đẹp nhất tại Tây Hòa, Tuy Hòa, Phú Yên kèm bảng giá tham khảo chi tiết từ 5.500.000đ. Tư vấn phối màu theo áo dài cô dâu.')
+
+@push('head_meta')
+  <script type="application/ld+json">
+  {!! json_encode([
+      '@context'    => 'https://schema.org',
+      '@type'       => 'CollectionPage',
+      'name'        => 'Mẫu Gia Tiên Hiện Có — Khánh Vân Wedding Decor Phú Yên',
+      'description' => 'Bộ sưu tập mẫu trang trí gia tiên cưới hỏi đẹp kèm báo giá minh bạch tại Phú Yên.',
+      'url'         => route('catalog'),
+      'mainEntity'  => [
+          '@type'           => 'ItemList',
+          'numberOfItems'   => $products->count(),
+          'itemListElement' => $products->values()->map(fn ($p, $idx) => [
+              '@type'    => 'ListItem',
+              'position' => $idx + 1,
+              'name'     => $p->code . ' · ' . $p->title . ($p->price_text ? ' (' . $p->price_text . ')' : ''),
+              'url'      => route('product.show', $p->code),
+          ])->all(),
+      ],
+  ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+  </script>
+@endpush
 
 @section('content')
   <section class="catalog-hero">
