@@ -91,7 +91,7 @@
       <div class="scrapbook-stage" id="scrapbookStage">
         @foreach($scrapbook as $idx => $item)
           <figure class="print-card p{{ ($idx % 6) + 1 }} film-card" data-album="{{ $item->album_key }}" data-caption="{{ $item->caption }}">
-            <img src="{{ $item->url }}" alt="{{ $item->caption }}" loading="lazy" />
+            <img src="{{ $item->url }}" alt="{{ $item->caption }}" width="450" height="600" loading="lazy" />
             <figcaption>{{ $item->caption }}</figcaption>
           </figure>
         @endforeach
@@ -156,7 +156,7 @@
       <div class="mosaic-grid">
         @foreach($mosaic as $m)
           <figure class="mosaic-item {{ $m->is_wide ? 'mosaic-wide' : '' }} film-card" data-caption="{{ $m->caption }}">
-            <img src="{{ $m->url }}" alt="{{ $m->caption }}" loading="lazy" />
+            <img src="{{ $m->url }}" alt="{{ $m->caption }}" width="600" height="800" loading="lazy" />
           </figure>
         @endforeach
       </div>

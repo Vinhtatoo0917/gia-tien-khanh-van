@@ -80,7 +80,7 @@
     (function(){var f=document.getElementById('kvFontsCss');if(f){f.addEventListener('load',function(){f.media='all';});if(f.sheet)f.media='all';}})();
   </script>
   @stack('head_preload')
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.min.css" />
   <style>
     html { scroll-behavior:smooth; }
     main { animation: kvPageIn .24s ease-out both; }
@@ -315,7 +315,7 @@
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" hidden>
     <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Đóng">×</button>
     <figure>
-      <img id="lightboxImg" src="" alt="" />
+      <img id="lightboxImg" src="" alt="" width="800" height="1066" />
       <figcaption id="lightboxCaption"></figcaption>
     </figure>
   </div>
@@ -536,7 +536,7 @@
     })();
   </script>
 
-  <script src="/script.js" defer></script>
+  <script src="/script.min.js" defer></script>
   <script nonce="{{ $cspNonce ?? '' }}">
     // Chuyển trang mượt không reload DOM (PJAX) để giữ nhạc nền, hoa rơi và hiệu ứng liên tục 100%
     (function () {

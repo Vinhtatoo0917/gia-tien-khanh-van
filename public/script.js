@@ -164,8 +164,9 @@ function initGrandIntro() {
     const bar = intro.querySelector(".kv-intro-progress span");
     if (bar) {
       bar.style.animation = "none";
-      void bar.offsetWidth;
-      bar.style.animation = "";
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        bar.style.animation = "";
+      }));
     }
     clearTimeout(autoTimer);
     autoTimer = setTimeout(dismiss, 3100);
