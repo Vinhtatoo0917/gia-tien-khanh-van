@@ -166,7 +166,7 @@
 </head>
 <body>
   <div id="kvScrollBar" aria-hidden="true"></div>
-  <audio id="bgMusic" src="{{ $settings['music_url'] ?? '/Music/MTP.mp3' }}" preload="none"></audio>
+  <audio id="bgMusic" src="{{ $settings['music_url'] ?? '/Music/MTP.mp3' }}" preload="metadata"></audio>
   <canvas id="petal-canvas" aria-hidden="true"></canvas>
 
   @yield('intro')
@@ -521,80 +521,108 @@
 
   <script src="/script.js" defer></script>
   <script nonce="{{ $cspNonce ?? '' }}">
-    // Giữ nhạc nền tiếp tục đúng vị trí giây & trạng thái bật/tắt khi chuyển trang
+    // Chuyển trang mượt không reload DOM (PJAX) để giữ nhạc nền, hoa rơi và hiệu ứng liên tục 100%
     (function () {
-      const audio = document.getElementById('bgMusic');
-      const toggle = document.getElementById('musicToggle');
-      if (!audio) return;
+      const myNonce = document.currentScript?.nonce || '';
+      let loading = false;
 
-      const KEY = 'kv_music_state_v1';
-      let restored = false;
-
-      const readState = () => {
-        try { return JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch { return null; }
+      const isPjaxEligible = (url) => {
+        if (!url || url.origin !== window.location.origin) return false;
+        if (url.pathname.startsWith('/quan-tri-noi-bo-kv')) return false;
+        if (url.pathname === window.location.pathname && url.search === window.location.search) return false;
+        return true;
       };
-      const saveState = (forcePlaying = null) => {
+
+      const syncNavActive = (url) => {
+        document.querySelectorAll('#floatNav .nav-center a').forEach((a) => {
+          try {
+            const u = new URL(a.href, window.location.origin);
+            const active = (u.pathname === url.pathname) ||
+              (u.pathname === '/mau-gia-tien' && url.pathname.startsWith('/mau-gia-tien'));
+            a.classList.toggle('nav-active', active);
+          } catch {}
+        });
+      };
+
+      const navigate = async (targetUrl, push = true) => {
+        if (loading) return;
+        loading = true;
         try {
-          const prev = readState() || {};
-          sessionStorage.setItem(KEY, JSON.stringify({
-            src: audio.getAttribute('src') || '',
-            time: Number.isFinite(audio.currentTime) ? audio.currentTime : (prev.time || 0),
-            playing: forcePlaying !== null ? forcePlaying : !audio.paused,
-            ts: Date.now(),
-          }));
-        } catch {}
-      };
-      const syncToggleUi = (isPlaying) => {
-        if (!toggle) return;
-        toggle.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
-        const label = toggle.querySelector('span:last-child');
-        if (label) label.textContent = isPlaying ? 'Tắt nhạc' : 'Bật nhạc';
-      };
+          const res = await fetch(targetUrl.href, {
+            headers: { 'X-Requested-With': 'KV-PJAX' },
+            credentials: 'same-origin',
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const html = await res.text();
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          const newMain = doc.querySelector('main');
+          const curMain = document.querySelector('main');
+          if (!newMain || !curMain) throw new Error('Missing main');
 
-      const st = readState();
-      const applyRestore = () => {
-        if (restored || !st || st.src !== (audio.getAttribute('src') || '')) return;
-        restored = true;
-        if (st.time > 0 && Number.isFinite(audio.duration) && st.time < audio.duration - 0.5) {
-          audio.currentTime = st.time;
-        } else if (st.time > 0 && !Number.isFinite(audio.duration)) {
-          audio.currentTime = st.time;
-        }
+          curMain.replaceWith(newMain);
+          if (doc.title) document.title = doc.title;
 
-        if (st.playing === false) {
-          audio.pause();
-          syncToggleUi(false);
-        } else if (st.playing === true) {
-          const p = audio.play();
-          if (p && typeof p.then === 'function') {
-            p.then(() => syncToggleUi(true)).catch(() => {
-              const unlock = () => {
-                audio.play().then(() => syncToggleUi(true)).catch(() => {});
-                document.removeEventListener('pointerdown', unlock);
-                document.removeEventListener('keydown', unlock);
-              };
-              document.addEventListener('pointerdown', unlock, { once: true });
-              document.addEventListener('keydown', unlock, { once: true });
-            });
+          // Đóng menu mobile & kết quả tìm kiếm nếu đang mở
+          const ov = document.getElementById('mobileOverlay');
+          const bg = document.getElementById('burgerBtn');
+          if (ov) ov.hidden = true;
+          if (bg) bg.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+          const nsr = document.getElementById('navSearchResults');
+          if (nsr) nsr.hidden = true;
+
+          if (push) history.pushState({ pjax: true, url: targetUrl.href }, '', targetUrl.href);
+          syncNavActive(targetUrl);
+
+          if (typeof window.kvReinitPage === 'function') {
+            window.kvReinitPage();
           }
+
+          doc.querySelectorAll('script[data-kv-page-script]').forEach((oldScript) => {
+            const s = document.createElement('script');
+            if (myNonce) s.nonce = myNonce;
+            s.textContent = oldScript.textContent;
+            document.body.appendChild(s);
+            s.remove();
+          });
+
+          if (targetUrl.hash) {
+            const targetEl = document.querySelector(targetUrl.hash);
+            if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
+            else window.scrollTo(0, 0);
+          } else {
+            window.scrollTo(0, 0);
+          }
+        } catch {
+          window.location.href = targetUrl.href;
+        } finally {
+          loading = false;
         }
       };
 
-      if (audio.readyState >= 1) {
-        applyRestore();
-      } else {
-        audio.addEventListener('loadedmetadata', applyRestore, { once: true });
-        audio.addEventListener('canplay', applyRestore, { once: true });
-      }
-
-      audio.addEventListener('play', () => { syncToggleUi(true); saveState(true); });
-      audio.addEventListener('pause', () => { if (!document.hidden) saveState(false); });
-      audio.addEventListener('timeupdate', () => { if (!audio.paused) saveState(true); });
-      window.addEventListener('beforeunload', () => saveState());
-      window.addEventListener('pagehide', () => saveState());
       document.addEventListener('click', (e) => {
-        if (e.target.closest('a[href]')) saveState();
-      }, true);
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const a = e.target.closest('a[href]');
+        if (!a) return;
+        if (a.target && a.target !== '_self') return;
+        if (a.hasAttribute('download')) return;
+        const rawHref = a.getAttribute('href') || '';
+        if (rawHref.startsWith('#') || rawHref.startsWith('tel:') || rawHref.startsWith('mailto:')) return;
+        let url;
+        try { url = new URL(a.href, window.location.href); } catch { return; }
+        if (!isPjaxEligible(url)) return;
+        e.preventDefault();
+        navigate(url, true);
+      });
+
+      window.addEventListener('popstate', () => {
+        const url = new URL(window.location.href);
+        if (url.pathname.startsWith('/quan-tri-noi-bo-kv')) {
+          window.location.reload();
+          return;
+        }
+        navigate(url, false);
+      });
     })();
   </script>
   <script nonce="{{ $cspNonce ?? '' }}">

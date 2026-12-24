@@ -54,25 +54,7 @@
           ['@type' => 'ListItem', 'position' => 3, 'name' => $product->code . ' · ' . $product->title, 'item' => url()->current()],
       ],
   ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
-  document.getElementById('kvShareBtn')?.addEventListener('click', async () => {
-  const shareData = {
-    title: @json($product->code . ' · ' . $product->title . ' — Khánh Vân Wedding Decor'),
-    text: @json('Xem thử mẫu gia tiên ' . $product->code . ' (' . ($product->tone ?? '') . ') của Khánh Vân Phú Yên nè:'),
-    url: window.location.href,
-  };
-  if (navigator.share) {
-    try { await navigator.share(shareData); return; } catch {}
-  }
-  navigator.clipboard?.writeText(window.location.href).catch(() => {});
-  const toast = document.getElementById('toast');
-  const toastMsg = document.getElementById('toastMsg');
-  if (toast && toastMsg) {
-    toastMsg.textContent = 'Đã sao chép link mẫu ' + @json($product->code) + ' để gửi Zalo / Messenger cho gia đình!';
-    toast.hidden = false;
-    setTimeout(() => { toast.hidden = true; }, 3200);
-  }
-});
-</script>
+  </script>
 @endpush
 
 @section('content')
@@ -177,7 +159,8 @@
 @endsection
 
 @push('scripts')
-<script nonce="{{ $cspNonce ?? '' }}">
+<script data-kv-page-script nonce="{{ $cspNonce ?? '' }}">
+(() => {
 const detailImgs = @json($images);
 let activeIdx = 0;
 const mainEl = document.getElementById('kvDetailMain');
@@ -230,5 +213,6 @@ document.getElementById('kvShareBtn')?.addEventListener('click', async () => {
     setTimeout(() => { toast.hidden = true; }, 3200);
   }
 });
+})();
 </script>
 @endpush

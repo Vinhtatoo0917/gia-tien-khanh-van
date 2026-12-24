@@ -224,7 +224,8 @@
 @endsection
 
 @push('scripts')
-<script nonce="{{ $cspNonce ?? '' }}">
+<script data-kv-page-script nonce="{{ $cspNonce ?? '' }}">
+(() => {
 document.getElementById('laravelLeadForm')?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const fd = new FormData(e.target);
@@ -260,5 +261,6 @@ document.getElementById('laravelLeadForm')?.addEventListener('submit', async (e)
     } else tick();
   }, 1000);
 });
+})();
 </script>
 @endpush

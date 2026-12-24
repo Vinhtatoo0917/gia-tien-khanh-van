@@ -22,6 +22,20 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollSpy();
 });
 
+window.kvReinitPage = function () {
+  initHeroSlider();
+  initCollectionStage();
+  initLoveQuotes();
+  initBookingForm();
+  initScrollReveal();
+  initAlbumFilters();
+  initFaqAccordion();
+  initCatalogPage();
+  initCountdownAndBackTop();
+  initProductDetailPage();
+  initScrollSpy();
+};
+
 /* Live CMS Overrides from private admin (kv-quan-tri.html) */
 function applyCmsOverrides() {
   let cms;
@@ -923,12 +937,42 @@ function initSoftWeddingMusic() {
   if (!btn || !audio) return;
 
   audio.volume = 0.55;
-  let userPaused = false;
+  const STATE_KEY = "kv_music_state_v1";
+  const readSaved = () => {
+    try { return JSON.parse(sessionStorage.getItem(STATE_KEY) || "null"); } catch { return null; }
+  };
+  const writeSaved = (forcePlaying = null) => {
+    try {
+      const prev = readSaved() || {};
+      sessionStorage.setItem(STATE_KEY, JSON.stringify({
+        src: audio.getAttribute("src") || "",
+        time: Number.isFinite(audio.currentTime) && audio.currentTime > 0 ? audio.currentTime : (prev.time || 0),
+        playing: forcePlaying !== null ? forcePlaying : !userPaused,
+        ts: Date.now(),
+      }));
+    } catch {}
+  };
+
+  const saved = readSaved();
+  const sameSrc = saved && saved.src === (audio.getAttribute("src") || "");
+  let userPaused = sameSrc && saved.playing === false;
+  let pendingSeek = sameSrc && saved.time > 0.5 ? saved.time : 0;
   let unlocked = false;
   let mode = "mp3"; // "mp3" | "suite"
   let audioCtx = null;
   let suiteTimer = null;
   let suiteStep = 0;
+
+  const applyPendingSeek = () => {
+    if (pendingSeek > 0 && Number.isFinite(audio.duration) && pendingSeek < audio.duration - 0.5) {
+      try { audio.currentTime = pendingSeek; } catch {}
+      pendingSeek = 0;
+    }
+  };
+  if (pendingSeek > 0) {
+    if (audio.readyState >= 1) applyPendingSeek();
+    else audio.addEventListener("loadedmetadata", applyPendingSeek, { once: true });
+  }
 
   // Gentle bridal melodies played automatically right after MTP.mp3 finishes
   const suiteTracks = [
@@ -1030,8 +1074,13 @@ function initSoftWeddingMusic() {
     if (!userPaused) startSuite();
   });
 
-  // Reflect ON state immediately by default
+  // Reflect ON/OFF state immediately
   updateBtn();
+
+  audio.addEventListener("play", () => { applyPendingSeek(); writeSaved(true); });
+  audio.addEventListener("pause", () => { if (!document.hidden && userPaused) writeSaved(false); });
+  audio.addEventListener("timeupdate", () => { if (!audio.paused && pendingSeek === 0) writeSaved(true); });
+  window.addEventListener("pagehide", () => writeSaved());
 
   const events = ["click", "pointerdown", "touchstart", "keydown", "scroll", "wheel"];
 
@@ -1041,21 +1090,26 @@ function initSoftWeddingMusic() {
 
   function tryPlay() {
     if (userPaused || unlocked) return;
+    applyPendingSeek();
     const p = audio.play();
     if (p && typeof p.then === "function") {
       p.then(() => {
         unlocked = true;
+        applyPendingSeek();
         removeUnlockListeners();
         updateBtn();
+        writeSaved(true);
       }).catch(() => {
         // Browser blocked unmuted autoplay; listeners stay ready for first interaction
       });
     }
   }
 
-  tryPlay();
-  window.addEventListener("load", tryPlay, { once: true });
-  events.forEach((ev) => document.addEventListener(ev, tryPlay, { passive: true }));
+  if (!userPaused) {
+    tryPlay();
+    window.addEventListener("load", tryPlay, { once: true });
+    events.forEach((ev) => document.addEventListener(ev, tryPlay, { passive: true }));
+  }
 
   btn.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -1064,6 +1118,7 @@ function initSoftWeddingMusic() {
       audio.pause();
       stopSuite();
       updateBtn();
+      writeSaved(false);
     } else {
       userPaused = false;
       unlocked = true;
@@ -1082,9 +1137,11 @@ function initSoftWeddingMusic() {
           playSoftNote(suiteNotes[suiteStep++]);
         }, 660);
       } else {
+        applyPendingSeek();
         audio.play().catch(() => {});
       }
       updateBtn();
+      writeSaved(true);
     }
   });
 }
