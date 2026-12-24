@@ -22,6 +22,7 @@ if ($file && str_starts_with($file, __DIR__) && is_file($file)) {
         'woff2' => 'font/woff2',
         'woff'  => 'font/woff',
         'json'  => 'application/json; charset=UTF-8',
+        'html'  => 'text/html; charset=UTF-8',
     ];
 
     if (isset($mimeMap[$ext])) {
