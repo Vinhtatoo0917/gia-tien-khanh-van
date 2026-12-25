@@ -14,6 +14,5 @@ export APP_KEY
 php artisan config:cache
 php artisan route:cache
 php artisan view:cache
-php artisan migrate --force || true
 
 exec php -S 0.0.0.0:"${PORT:-8080}" -t /app/public /app/public/static-router.php
