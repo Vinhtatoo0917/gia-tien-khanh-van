@@ -31,7 +31,7 @@
               'name'           => 'Khánh Vân phục vụ trang trí gia tiên ở những khu vực nào tại Phú Yên?',
               'acceptedAnswer' => [
                   '@type' => 'Answer',
-                  'text'  => 'Khánh Vân phục vụ trọn gói tại Tây Hòa, TP. Tuy Hòa, TX. Đông Hòa, Phú Hòa, Tuy An và toàn tỉnh Phú Yên, có hỗ trợ khảo sát mặt bằng tận nơi.',
+                  'text'  => 'Khánh Vân phục vụ trọn gói tại Tây Hòa, TP. Tuy Hòa, TX. Đông Hòa, Phú Hòa và toàn tỉnh Phú Yên, có hỗ trợ khảo sát mặt bằng tận nơi.',
               ],
           ],
           [
@@ -282,7 +282,7 @@
         </details>
         <details class="faq-item" style="background:#fff;border:1px solid rgba(203,79,121,.16);border-radius:16px;padding:16px 20px">
           <summary style="cursor:pointer;font-weight:600;color:#4a1d2f;font-size:.98rem">Khánh Vân phục vụ ở những khu vực nào tại Phú Yên?</summary>
-          <p style="margin:10px 0 0;color:#6c5360;font-size:.92rem;line-height:1.65">Chúng mình phục vụ trọn gói tại Tây Hòa, TP. Tuy Hòa, TX. Đông Hòa, Phú Hòa, Tuy An và toàn tỉnh Phú Yên, hỗ trợ khảo sát tận nơi.</p>
+          <p style="margin:10px 0 0;color:#6c5360;font-size:.92rem;line-height:1.65">Chúng mình phục vụ trọn gói tại Tây Hòa, TP. Tuy Hòa, TX. Đông Hòa, Phú Hòa và toàn tỉnh Phú Yên, hỗ trợ khảo sát tận nơi.</p>
         </details>
         <details class="faq-item" style="background:#fff;border:1px solid rgba(203,79,121,.16);border-radius:16px;padding:16px 20px">
           <summary style="cursor:pointer;font-weight:600;color:#4a1d2f;font-size:.98rem">Nên đặt lịch trang trí gia tiên trước ngày cưới bao lâu?</summary>

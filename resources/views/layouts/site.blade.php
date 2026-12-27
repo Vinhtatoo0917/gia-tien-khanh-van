@@ -54,7 +54,7 @@
           'latitude'  => 12.9765,
           'longitude' => 109.2575,
       ],
-      'areaServed'  => ['Tây Hòa', 'Tuy Hòa', 'Đông Hòa', 'Phú Hòa', 'Tuy An', 'Phú Yên'],
+      'areaServed'  => ['Tây Hòa', 'Tuy Hòa', 'Đông Hòa', 'Phú Hòa', 'Phú Yên'],
       'hasOfferCatalog' => [
           '@type' => 'OfferCatalog',
           'name'  => 'Dịch vụ trang trí gia tiên & mâm quả cưới hỏi Phú Yên',
@@ -254,7 +254,7 @@
     $messenger = $settings['messenger_url'] ?? 'https://m.me/100036867772629';
     $facebook = $settings['facebook_url'] ?? 'https://www.facebook.com/profile.php?id=100036867772629';
     $address = $settings['address'] ?? 'Tây Hòa, Phú Yên';
-    $footerAreas = array_values(array_filter(array_map('trim', explode(',', $settings['footer_areas'] ?? 'Tây Hòa Phú Yên, TP. Tuy Hòa, TX. Đông Hòa, Huyện Phú Hòa, Huyện Tuy An, Toàn tỉnh Phú Yên'))));
+    $footerAreas = array_values(array_filter(array_map('trim', explode(',', $settings['footer_areas'] ?? 'Tây Hòa Phú Yên, TP. Tuy Hòa, TX. Đông Hòa, Huyện Phú Hòa, Toàn tỉnh Phú Yên'))));
   @endphp
 
   <footer class="seo-footer">

@@ -944,7 +944,7 @@
               <div class="field"><label>Tiêu đề cột Liên hệ</label><input type="text" name="footer_contact_title" data-pv-target="pv_ft_c4" value="{{ $settings['footer_contact_title'] ?? 'Liên hệ đặt lịch' }}" /></div>
               <div class="field"><label>Câu chúc cuối trang</label><input type="text" name="footer_script" data-pv-target="pv_ft_script" value="{{ $settings['footer_script'] ?? 'Trăm năm hạnh phúc viên mãn' }}" /></div>
             </div>
-            <div class="field"><label>Khu vực phục vụ <span class="hint">(cách dấu phẩy)</span></label><input type="text" name="footer_areas" id="in_ft_areas" value="{{ $settings['footer_areas'] ?? 'Tây Hòa Phú Yên, TP. Tuy Hòa, TX. Đông Hòa, Huyện Phú Hòa, Huyện Tuy An, Toàn tỉnh Phú Yên' }}" /></div>
+            <div class="field"><label>Khu vực phục vụ <span class="hint">(cách dấu phẩy)</span></label><input type="text" name="footer_areas" id="in_ft_areas" value="{{ $settings['footer_areas'] ?? 'Tây Hòa Phú Yên, TP. Tuy Hòa, TX. Đông Hòa, Huyện Phú Hòa, Toàn tỉnh Phú Yên' }}" /></div>
             <div class="field"><label>Ghi chú hỗ trợ</label><input type="text" name="footer_areas_note" data-pv-target="pv_ft_note" value="{{ $settings['footer_areas_note'] ?? '' }}" /></div>
             <div class="field"><label>Dòng bản quyền</label><input type="text" name="footer_copyright" data-pv-target="pv_ft_copy" value="{{ $settings['footer_copyright'] ?? '' }}" /></div>
             <div class="save-row"><button type="submit" class="btn btn-primary">Lưu thay đổi</button></div>
